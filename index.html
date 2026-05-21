@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LaburApp - Registro y Semáforo de Compañeros</title>
+  <meta name="description" content="Portal de control horario y presencia en tiempo real para equipos de trabajo dinámicos. Registra tus ingresos, egresos y consulta quién está activo hoy.">
+  
+  <!-- Tipografía Outfit y Outfit-Semibold desde Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome para Iconografía Prémium -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Supabase JS Client desde CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  
+  <!-- Estilos Centrales -->
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- Círculos de Fondo Orgánicos para Efecto Glassmorphism -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="bg-glow bg-glow-3"></div>
+
+  <!-- Loader Global de Carga Inicial -->
+  <div id="global-loader" class="screen-overlay">
+    <div class="loader-content">
+      <div class="spinner"></div>
+      <h2>LaburApp</h2>
+      <p>Sincronizando portal...</p>
+    </div>
+  </div>
+
+  <!-- 1. Pantalla de Configuración de Supabase (Si no está conectado) -->
+  <div id="setup-container" class="auth-wrapper hidden">
+    <!-- El contenido se inyectará dinámicamente desde js/setup.js -->
+  </div>
+
+  <!-- 2. Pantalla de Autenticación (Login / Registro) -->
+  <div id="auth-container" class="auth-wrapper hidden">
+    <!-- El contenido se inyectará dinámicamente desde js/auth.js -->
+  </div>
+
+  <!-- 3. Contenedor Principal de la Aplicación -->
+  <div id="app-container" class="app-layout hidden">
+    
+    <!-- Barra Lateral de Navegación -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-icon"><i class="fa-solid fa-rocket"></i></span>
+          <span class="logo-text">LaburApp</span>
+        </div>
+      </div>
+      
+      <!-- Mini Perfil del Usuario Activo -->
+      <div id="user-pill" class="user-sidebar-pill">
+        <div class="pill-avatar-wrapper">
+          <img id="pill-avatar" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150" alt="Avatar">
+          <div id="pill-status-dot" class="status-dot dot-offline"></div>
+        </div>
+        <div class="pill-info">
+          <span id="pill-name" class="pill-name">Cargando...</span>
+          <span id="pill-status-text" class="pill-status-text">Desconectado</span>
+        </div>
+      </div>
+
+      <!-- Enlaces de Navegación -->
+      <nav class="sidebar-nav">
+        <ul>
+          <li>
+            <button id="nav-tracker" class="nav-btn active" data-tab="tracker">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+              <span>Fichaje</span>
+            </button>
+          </li>
+          <li>
+            <button id="nav-history" class="nav-btn" data-tab="history">
+              <i class="fa-solid fa-calendar-days"></i>
+              <span>Historial</span>
+            </button>
+          </li>
+          <li>
+            <button id="nav-colleagues" class="nav-btn" data-tab="colleagues">
+              <i class="fa-solid fa-users-viewfinder"></i>
+              <span>Compañeros</span>
+              <span id="badge-active-colleagues" class="badge">0</span>
+            </button>
+          </li>
+          <li>
+            <button id="nav-profile" class="nav-btn" data-tab="profile">
+              <i class="fa-solid fa-id-card"></i>
+              <span>Mi Perfil</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Botón de Cerrar Sesión -->
+      <div class="sidebar-footer">
+        <button id="btn-logout" class="btn-logout">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Cerrar Sesión</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Contenido Principal -->
+    <main class="main-content">
+      
+      <!-- Encabezado Móvil (Oculto en Desktop) -->
+      <header class="mobile-header">
+        <div class="mobile-logo">
+          <i class="fa-solid fa-rocket"></i> LaburApp
+        </div>
+        <button id="mobile-menu-toggle" class="mobile-menu-btn">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </header>
+
+      <!-- Área de Contenido Dinámico de Pestañas -->
+      <section id="tab-content" class="tab-pane">
+        <!-- El contenido de la pestaña activa se inyectará dinámicamente aquí -->
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- Script Orquestador Principal (ES Module) -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
